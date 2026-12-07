@@ -1,0 +1,251 @@
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) {
+  --nx-bg: var(--background, Canvas);
+  --nx-text: var(--foreground, CanvasText);
+  --nx-card: var(--card, Canvas);
+  --nx-muted: color-mix(in srgb, var(--nx-text) 80%, var(--nx-bg));
+  --nx-border: var(--border, GrayText);
+  --nx-soft: var(--muted, ButtonFace);
+  --nx-primary: var(--primary, Highlight);
+  --nx-on-primary: var(--primary-foreground, HighlightText);
+  --nx-focus: var(--ring, Highlight);
+  --nx-danger: var(--destructive, #b85b4c);
+  --cc-blue: color-mix(in srgb, #537edf 60%, var(--nx-text));
+  --cc-green: color-mix(in srgb, #48976b 60%, var(--nx-text));
+  --cc-amber: color-mix(in srgb, #bb7c34 60%, var(--nx-text));
+  --cc-red: color-mix(in srgb, #ca6356 60%, var(--nx-text));
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  background: var(--nx-bg);
+  color: var(--nx-text);
+  font-family: system-ui, "Segoe UI", sans-serif;
+  font-size: .9rem;
+  line-height: 1.47;
+  overflow-wrap: anywhere;
+}
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) *, .nexus:is(.cc-view, .cc-settings, .cc-dialog) *::before, .nexus:is(.cc-view, .cc-settings, .cc-dialog) *::after { box-sizing: border-box; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) [hidden] { display: none !important; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) :is(h2,h3,h4,h5,p) { margin: 0; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) h2 { font-size: 1.27rem; font-weight: 650; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) h3 { font-size: 1rem; font-weight: 650; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) h4 { font-size: .89rem; font-weight: 650; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) p:empty { display: none; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) :is(button,input,textarea,select) { font: inherit; color: inherit; min-width: 0; max-width: 100%; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) button {
+  background: var(--nx-card); border: 1px solid var(--nx-border); border-radius: .48rem;
+  cursor: pointer; padding: .36rem .68rem; text-align: start;
+}
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) button:hover:not(:disabled) { background: var(--nx-soft); }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) button.nx-primary { background: var(--nx-primary); color: var(--nx-on-primary); border-color: var(--nx-primary); }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) button[aria-pressed=true] { border-color: var(--nx-primary); box-shadow: inset 0 -2px var(--nx-primary); }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) button:disabled { opacity: .56; cursor: default; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) :focus-visible { outline: 2px solid var(--nx-focus); outline-offset: 3px; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) :is(input:not([type=checkbox]),textarea,select) {
+  display: block; width: 100%; border: 1px solid var(--nx-border); border-radius: .44rem;
+  padding: .35rem .55rem; background: var(--nx-card);
+}
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) textarea { resize: vertical; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) input[type=checkbox] { accent-color: var(--nx-primary); margin-inline-end: .4rem; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) .nx-field { display: grid; align-content: start; gap: .22rem; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) .nx-field > span { font-size: .8rem; font-weight: 550; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) .nx-check { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: .22rem; align-items: baseline; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) :is(.nx-row,.cc-toolbar) { display: flex; flex-wrap: wrap; align-items: end; gap: .4rem .6rem; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) .nx-row > .nx-field { flex: 1 1 9rem; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) :is(.nx-form,.nx-section,.nx-subpanel) { display: grid; gap: .55rem; align-content: start; min-width: 0; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) fieldset { display: grid; gap: .45rem; min-width: 0; margin: 0; padding: .65rem; border: 1px solid var(--nx-border); border-radius: .56rem; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) legend { font-weight: 650; padding-inline: .33rem; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) .nx-muted { color: var(--nx-muted); }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) .nx-preline { white-space: pre-wrap; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) :is(.nx-status,.nx-error) { border-inline-start: 3px solid var(--nx-primary); padding: .27rem .55rem; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) .nx-error { border-color: var(--nx-danger); }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) :is(.nx-subpanel,.cc-details,.cc-lane) {
+  background: var(--nx-card); border: 1px solid var(--nx-border); border-radius: .6rem; padding: .6rem .7rem;
+}
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) .nx-badge { border: 1px solid var(--nx-border); padding: .12rem .45rem; border-radius: 1rem; font-size: .78rem; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) :is(.cc-blocked,.cc-review) > .nx-badge,
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) .nx-badge:is(.cc-blocked,.cc-review) { border-color: var(--nx-danger); }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) .nx-badge:is(.cc-ready,.cc-done) { border-color: var(--nx-primary); }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) :is(.cc-preview,.nx-scroll-list) { max-height: 34vh; overflow: auto; scrollbar-gutter: stable; }
+.nexus:is(.cc-view, .cc-settings, .cc-dialog) summary { cursor: pointer; padding: .24rem 0; }
+.nexus.cc-view, .nexus.cc-settings { padding: clamp(.85rem, 2vw, 1.55rem); }
+.nexus.cc-dialog { min-width: min(32rem, 72vw); padding: .4rem; display: grid; gap: .7rem; }
+.nexus.cc-dialog .nx-dialog-content { max-height: min(68vh, 60rem); padding: .25rem .4rem .55rem; overflow: auto; scrollbar-gutter: stable; display: grid; gap: .55rem; }
+.nexus.cc-dialog .nx-dialog-status:empty, .nexus.cc-view .cc-notice:empty { display: none; }
+.nexus.cc-view .cc-notice { margin-block: .52rem; }
+.nexus.cc-view {
+  container: nexus-command / inline-size;
+  --cc-lane-bg: color-mix(in srgb, var(--nx-card) 66%, var(--nx-bg));
+  --cc-card-bg: color-mix(in srgb, var(--nx-card) 96%, var(--nx-text));
+  --cc-hover-bg: color-mix(in srgb, var(--nx-card) 89%, var(--nx-text));
+}
+.nexus.cc-view .cc-project-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .65rem 1rem;
+  margin-block-end: .85rem;
+}
+.nexus.cc-view .cc-project-identity { flex: 1 1 20rem; min-width: 0; }
+.nexus.cc-view .cc-breadcrumb {
+  padding: .15rem .35rem .15rem 0;
+  margin-block-end: .25rem;
+  border: 0;
+  background: transparent;
+  color: var(--nx-muted);
+  font-size: .79rem;
+}
+.nexus.cc-view .cc-breadcrumb::before { content: "‹"; margin-inline-end: .38rem; }
+.nexus.cc-view .cc-project-title { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .7rem; }
+.nexus.cc-view .cc-project-title h2 { font-size: clamp(1.3rem, 2cqi, 1.75rem); line-height: 1.26; }
+.nexus.cc-view .cc-project-goal { margin-top: .28rem; color: var(--nx-muted); max-width: 70ch; }
+.nexus.cc-view .cc-head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.nexus.cc-view .cc-new-task::before { content: "+"; margin-inline-end: .45rem; font-size: 1.05em; }
+.nexus.cc-view .cc-popover { position: relative; }
+.nexus.cc-view .cc-popover-trigger {
+  display: flex; align-items: center; gap: .38rem; user-select: none;
+  border: 1px solid var(--nx-border); border-radius: .52rem;
+  background: var(--nx-card); color: var(--nx-text); padding: .36rem .62rem;
+  font-size: .87rem; list-style: none;
+}
+.nexus.cc-view .cc-popover-trigger::-webkit-details-marker { display: none; }
+.nexus.cc-view .cc-popover[open] .cc-popover-trigger { border-color: var(--nx-primary); }
+.nexus.cc-view .cc-popover-icon { font-weight: 700; font-size: 1.17em; line-height: 1; }
+.nexus.cc-view .cc-popover-panel {
+  position: absolute; z-index: 4; inset-block-start: calc(100% + .35rem); inset-inline-end: 0;
+  width: min(17rem, 75vw); padding: .5rem; border: 1px solid var(--nx-border);
+  border-radius: .65rem; background: var(--nx-card); color: var(--nx-text);
+  box-shadow: 0 .45rem 1.6rem rgb(0 0 0 / 23%); display: grid; gap: .4rem;
+  max-height: min(65vh, 30rem); overflow: auto;
+}
+.nexus.cc-view .cc-popover-panel > button { border-color: transparent; padding: .34rem .52rem; }
+.nexus.cc-view .cc-popover-panel > button:hover { background: var(--cc-hover-bg); }
+.nexus.cc-view .cc-popover-panel label { padding: .15rem; }
+.nexus.cc-view .cc-projects {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .65rem;
+}
+.nexus.cc-view .cc-project-card { padding: .85rem; }
+.nexus.cc-view .cc-summary { display: grid; gap: .35rem; margin-block-end: .7rem; }
+.nexus.cc-view .cc-metrics { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr); gap: .55rem; }
+.nexus.cc-view .cc-metric {
+  min-width: 0; display: grid; align-content: start; gap: .38rem;
+  padding: .58rem .68rem; border: 1px solid var(--nx-border);
+  border-radius: .62rem; background: var(--cc-lane-bg);
+}
+.nexus.cc-view .cc-metric-line { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; font-size: .78rem; }
+.nexus.cc-view .cc-metric-line strong { font-weight: 600; }
+.nexus.cc-view .cc-metric-value { font-weight: 700; font-size: .9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nexus.cc-view .cc-progress { width: 100%; height: .33rem; accent-color: var(--cc-green); }
+.nexus.cc-view .cc-workload { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .38rem .8rem; }
+.nexus.cc-view .cc-workload .cc-metric-line { color: var(--nx-muted); }
+.nexus.cc-view .cc-workload .cc-metric-line strong { color: var(--nx-text); font-variant-numeric: tabular-nums; }
+.nexus.cc-view .cc-workload > .nx-muted { grid-column: 1 / -1; }
+.nexus.cc-view .cc-next {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .18rem .55rem;
+  font-size: .8rem; color: var(--nx-muted); min-width: 0;
+}
+.nexus.cc-view .cc-text-button {
+  border-color: transparent; background: transparent; color: var(--nx-text); padding: .19rem .35rem;
+}
+.nexus.cc-view .cc-text-button:hover { background: var(--cc-hover-bg); }
+.nexus.cc-view .cc-workbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem;
+  padding-block-end: .5rem; border-bottom: 1px solid var(--nx-border); margin-block-end: .72rem;
+}
+.nexus.cc-view :is(.cc-view-nav,.cc-detail-nav) {
+  display: flex; flex-wrap: wrap; gap: .18rem;
+}
+.nexus.cc-view :is(.cc-view-nav,.cc-detail-nav) button {
+  border-color: transparent; background: transparent; color: var(--nx-muted); padding: .32rem .55rem;
+}
+.nexus.cc-view :is(.cc-view-nav,.cc-detail-nav) button[aria-pressed=true] {
+  color: var(--nx-text); background: var(--cc-hover-bg); box-shadow: inset 0 -2px var(--cc-blue); font-weight: 650;
+}
+.nexus.cc-view .cc-board-controls { display: flex; align-items: center; gap: .4rem; }
+.nexus.cc-view .cc-board-controls > input { width: clamp(8.5rem, 21cqi, 17rem); }
+.nexus.cc-view .cc-workspace { display: grid; grid-template-areas: "board"; grid-template-columns: minmax(0, 1fr); align-items: start; gap: .75rem; }
+.nexus.cc-view .cc-workspace.cc-has-detail { grid-template-areas: "details" "board"; }
+.nexus.cc-view .cc-workspace > :first-child { grid-area: board; min-width: 0; }
+.nexus.cc-view .cc-details { grid-area: details; min-width: 0; max-height: min(64vh, 42rem); overflow: auto; padding: .72rem .8rem; }
+.nexus.cc-view .cc-board {
+  display: grid; grid-template-columns: repeat(var(--cc-lane-count), minmax(11.25rem, 1fr));
+  align-items: stretch; gap: .65rem; overflow-x: auto; min-width: 0;
+  padding: .12rem .1rem .7rem; scrollbar-width: thin;
+}
+.nexus.cc-view .cc-lane {
+  min-width: 0; display: grid; align-content: start; gap: .5rem;
+  background: var(--cc-lane-bg); border: 1px solid var(--nx-border); border-radius: .7rem;
+  padding: .52rem; min-height: 10rem;
+}
+.nexus.cc-view .cc-lane-head {
+  display: grid; grid-template-columns: .58rem minmax(0, 1fr) auto; align-items: center; gap: .38rem;
+  padding: .15rem .19rem .32rem;
+}
+.nexus.cc-view .cc-lane-dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--cc-status, var(--nx-muted)); }
+.nexus.cc-view .cc-lane.cc-ready, .nexus.cc-view .cc-lane.cc-in_progress { --cc-status: var(--cc-blue); }
+.nexus.cc-view .cc-lane.cc-done { --cc-status: var(--cc-green); }
+.nexus.cc-view .cc-lane.cc-review { --cc-status: var(--cc-amber); }
+.nexus.cc-view .cc-lane.cc-blocked { --cc-status: var(--cc-red); }
+.nexus.cc-view .cc-lane-count {
+  min-width: 1.45rem; padding: .08rem .3rem; text-align: center; border-radius: 1rem;
+  font-size: .72rem; color: var(--nx-muted); background: var(--cc-hover-bg); font-variant-numeric: tabular-nums;
+}
+.nexus.cc-view .cc-lane-group { display: grid; min-width: 0; gap: .44rem; }
+.nexus.cc-view .cc-lane-group h5 { padding: .06rem .2rem; color: var(--nx-muted); font-weight: 600; font-size: .74rem; }
+.nexus.cc-view .cc-lane-empty { padding: .73rem .45rem; color: var(--nx-muted); font-size: .78rem; text-align: center; }
+.nexus.cc-view .cc-lane.cc-drop-target { outline: 2px dashed var(--cc-blue); outline-offset: -3px; }
+.nexus.cc-view .cc-card {
+  display: grid; gap: .3rem; min-width: 0; padding: .52rem .55rem;
+  border: 1px solid var(--nx-border); border-radius: .52rem; background: var(--cc-card-bg);
+}
+.nexus.cc-view .cc-card:has(.cc-card-title[aria-pressed=true]) { border-color: var(--cc-blue); }
+.nexus.cc-view .cc-card[draggable=true] { cursor: grab; }
+.nexus.cc-view .cc-card[draggable=true]:active { cursor: grabbing; }
+.nexus.cc-view .cc-card-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .18rem; }
+.nexus.cc-view .cc-card-title, .nexus.cc-view .cc-card-title[aria-pressed=true] {
+  border: 0; border-radius: .26rem; box-shadow: none; background: transparent; padding: .1rem .09rem;
+  font-size: .86rem; font-weight: 630; line-height: 1.38;
+}
+.nexus.cc-view .cc-card-title:hover { text-decoration: underline; background: transparent; }
+.nexus.cc-view :is(.cc-card-action,.cc-close) {
+  border: 0; background: transparent; border-radius: .38rem; padding: 0;
+  display: inline-grid; place-items: center; width: 1.65rem; height: 1.65rem;
+  color: var(--nx-muted); font-size: 1.12rem; line-height: 1;
+}
+.nexus.cc-view :is(.cc-card-action,.cc-close):hover { background: var(--cc-hover-bg); color: var(--nx-text); }
+.nexus.cc-view .cc-card-chips { display: flex; flex-wrap: wrap; align-items: center; gap: .22rem; }
+.nexus.cc-view .cc-card-tag {
+  max-width: 100%; padding: .07rem .34rem; background: var(--cc-hover-bg); border-radius: .33rem; font-size: .72rem;
+  color: var(--nx-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.nexus.cc-view .cc-card-tag.cc-required { color: var(--cc-blue); }
+.nexus.cc-view :is(.cc-card-date,.cc-card-block) { padding-inline: .09rem; font-size: .74rem; color: var(--nx-muted); }
+.nexus.cc-view :is(.cc-card-block,.cc-detail-block,.cc-overdue) { color: var(--cc-red); }
+.nexus.cc-view .cc-detail-head { display: flex; justify-content: space-between; align-items: start; gap: .35rem; }
+.nexus.cc-view .cc-detail-heading { display: grid; gap: .34rem; min-width: 0; }
+.nexus.cc-view .cc-detail-title { font-size: 1.03rem; line-height: 1.25; }
+.nexus.cc-view .cc-detail-nav { margin-block: .62rem .7rem; border-bottom: 1px solid var(--nx-border); }
+.nexus.cc-view .cc-detail-nav button { font-size: .78rem; }
+.nexus.cc-view .cc-detail-body { gap: .64rem; }
+.nexus.cc-view .cc-details .nx-section { border-top: 1px solid var(--nx-border); padding-top: .6rem; }
+.nexus.cc-view .cc-criterion { border-inline-start: 2px solid var(--nx-border); padding-inline-start: .55rem; }
+.nexus.cc-view .cc-objective { color: var(--nx-text); }
+.nexus.cc-dialog .cc-diff { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .6rem; }
+.nexus.cc-dialog .cc-diff pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 17rem; overflow: auto; font-size: .77rem; padding: .35rem; background: var(--nx-soft); }
+@container nexus-command (min-width: 69rem) {
+  .nexus.cc-view .cc-workspace.cc-has-detail {
+    grid-template-areas: "board details"; grid-template-columns: minmax(0, 1fr) clamp(18.5rem, 24%, 23rem);
+  }
+  .nexus.cc-view .cc-details { position: sticky; top: .55rem; max-height: min(72vh, 50rem); }
+}
+@container nexus-command (max-width: 39rem) {
+  .nexus.cc-view .cc-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nexus.cc-view .cc-workload { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); }
+  .nexus.cc-view .cc-board { scroll-snap-type: x proximity; }
+  .nexus.cc-view .cc-lane { scroll-snap-align: start; }
+  .nexus.cc-view .cc-project-identity { flex-basis: 100%; }
+}
+@media (max-width: 640px) {
+  .nexus.cc-dialog .cc-diff { grid-template-columns: minmax(0, 1fr); }
+}
+

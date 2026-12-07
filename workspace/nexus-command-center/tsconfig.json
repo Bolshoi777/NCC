@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "paths": {
+      "learnharness-plugin-api": ["../../vendor/learnharness-authoring/learnharness-plugins/types/index.d.ts"],
+      "@earendil-works/*": ["./node_modules/@earendil-works/*/dist/index.d.ts"],
+      "typebox": ["./node_modules/typebox/build/typebox.d.mts"]
+    }
+  },
+  "include": ["src/**/*.ts", "../shared/**/*.ts"]
+}

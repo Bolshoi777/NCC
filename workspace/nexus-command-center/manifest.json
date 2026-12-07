@@ -1,0 +1,11 @@
+{
+  "apiVersion": 1,
+  "id": "nexus-command-center",
+  "name": "Nexus Command Center",
+  "version": "1.2.0",
+  "minAppVersion": "0.8.0",
+  "description": "Learning projects, Kanban, revisions and evidence for LearnHarness.",
+  "main": "main.js",
+  "backend": "backend.cjs",
+  "styles": "styles.css"
+}
